@@ -18,9 +18,9 @@ export const profile = {
   headline: "Building reliable software",
   headlineTrail: "from data to product.",
   intro:
-    "I'm Suraj Mishra, a software engineer at Uptycs in Bengaluru. My background spans production SaaS, full-stack systems, real-time data, and applied AI. I hold an M.S. in Computer Science from Northeastern University.",
+    "I'm Suraj Mishra, a software engineer at Uptycs in Bengaluru, working on enterprise cybersecurity interfaces and React/TypeScript modernization. My background spans production SaaS, real-time data and applied AI, with an M.S. in Computer Science from Northeastern University.",
   description:
-    "Suraj Mishra is a software engineer at Uptycs in Bengaluru, India, with experience in production SaaS, full-stack development, real-time data systems and applied AI.",
+    "Suraj Mishra is a software engineer at Uptycs in Bengaluru, India, working on cybersecurity interfaces and React/TypeScript modernization, with experience in production SaaS and applied AI.",
   github: "sm5689",
   links: {
     github: "https://github.com/sm5689",
@@ -32,9 +32,9 @@ export const profile = {
 export type Stat = { value: string; label: string };
 
 export const stats: Stat[] = [
+  { value: "47", label: "legacy files migrated to TypeScript at Uptycs" },
   { value: "80%", label: "less GenAI slide generation time at Threadwire" },
   { value: "200", label: "automated tests behind NarrativeRadar" },
-  { value: "3.85", label: "GPA, M.S. Computer Science at Northeastern" },
   { value: "30%", label: "lower API latency at IpserLab" },
 ];
 
@@ -271,7 +271,19 @@ export const experience: Job[] = [
   {
     company: profile.employer,
     location: profile.location,
-    roles: [{ title: profile.role, period: "Nov 2026 – Present", bullets: [] }],
+    roles: [
+      {
+        title: profile.role,
+        period: "Nov 2026 – Present",
+        bullets: [
+          "Migrated 47 legacy JavaScript/JSX files to TypeScript across Kubernetes, vulnerability management and reusable utilities, merging the changes after peer review.",
+          "Modernized approximately 70 Kubernetes v2 files covering container inspection, RBAC, graphs and image details, validating behavior with type checking, lint and smoke tests.",
+          "Fixed event-rule cloning and alert configuration workflows while preserving existing create/edit behavior and feature-flag-controlled auto-remediation.",
+          "Modernizing query execution and results interfaces across real-time and non-real-time flows through incremental migrations, regression testing and code reviews.",
+        ],
+      },
+    ],
+    stack: ["React", "TypeScript", "JavaScript", "Kubernetes", "Git", "ESLint", "Jira"],
   },
   {
     company: "Threadwire",
@@ -431,7 +443,7 @@ export const skills: { group: string; items: string[] }[] = [
   },
   {
     group: "Cloud & tooling",
-    items: ["AWS", "Docker", "CI/CD", "Vercel", "Git", "Claude Code", "GitHub Copilot"],
+    items: ["AWS", "Docker", "Kubernetes", "CI/CD", "Vercel", "Git", "Claude Code", "GitHub Copilot"],
   },
   {
     group: "Languages",
@@ -439,7 +451,7 @@ export const skills: { group: string; items: string[] }[] = [
   },
   {
     group: "Foundations",
-    items: ["Data structures & algorithms", "System design", "Distributed systems", "Microservices", "OOP & design patterns", "Agile"],
+    items: ["Data structures & algorithms", "System design", "Distributed systems", "Microservices", "OOP & design patterns", "Regression testing", "Code review", "Agile"],
   },
 ];
 

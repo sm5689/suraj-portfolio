@@ -66,7 +66,7 @@ export function CommandMenu({ projectLinks }: { projectLinks: { label: string; h
       {
         id: "resume",
         group: "Actions",
-        label: "Open earlier résumé (PDF)",
+        label: "Open résumé (PDF)",
         keywords: "resume cv pdf download",
         icon: <FileText />,
         perform: () => {

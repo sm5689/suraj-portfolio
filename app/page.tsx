@@ -92,7 +92,7 @@ export default async function Home() {
                     View experience
                   </Button>
                   <Button href={profile.links.resume} variant="ghost" icon={<FileText className="size-4" />}>
-                    Earlier résumé
+                    Résumé
                   </Button>
                   <div className="flex gap-2">
                     <IconLink href={profile.links.github} label="GitHub">
@@ -233,7 +233,7 @@ export default async function Home() {
                 GitHub
               </Button>
               <Button href={profile.links.resume} variant="ghost" icon={<FileText className="size-4" />}>
-                Earlier résumé
+                Résumé
               </Button>
             </div>
           </Reveal>
