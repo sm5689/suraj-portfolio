@@ -18,7 +18,7 @@ export const profile = {
   headline: "Building reliable software",
   headlineTrail: "from data to product.",
   intro:
-    "I'm Suraj Mishra, a software engineer at Uptycs in Bengaluru, working on enterprise cybersecurity interfaces and React/TypeScript modernization. My background spans production SaaS, real-time data and applied AI, with an M.S. in Computer Science from Northeastern University.",
+    "I'm Suraj Mishra, a software engineer at Uptycs in Bengaluru, building security interfaces for an AI-powered cloud-native application protection platform (CNAPP). My background spans production SaaS, real-time data and applied AI, with an M.S. in Computer Science from Northeastern University.",
   description:
     "Suraj Mishra is a software engineer at Uptycs in Bengaluru, India, working on cybersecurity interfaces and React/TypeScript modernization, with experience in production SaaS and applied AI.",
   github: "sm5689",
@@ -32,7 +32,7 @@ export const profile = {
 export type Stat = { value: string; label: string };
 
 export const stats: Stat[] = [
-  { value: "47", label: "legacy files migrated to TypeScript at Uptycs" },
+  { value: "100+", label: "frontend modules modernized at Uptycs" },
   { value: "80%", label: "less GenAI slide generation time at Threadwire" },
   { value: "200", label: "automated tests behind NarrativeRadar" },
   { value: "30%", label: "lower API latency at IpserLab" },
@@ -261,6 +261,7 @@ export type Job = {
   company: string;
   location?: string;
   logo?: string;
+  description?: string;
   roles: Role[];
   stack?: string[];
 };
@@ -271,19 +272,20 @@ export const experience: Job[] = [
   {
     company: profile.employer,
     location: profile.location,
+    description: "Uptycs develops an AI-enabled Cloud-Native Application Protection Platform (CNAPP) for threat detection, vulnerability management and security analytics across cloud infrastructure, endpoints, containers and Kubernetes.",
     roles: [
       {
         title: profile.role,
         period: "Nov 2026 – Present",
         bullets: [
-          "Migrated 47 legacy JavaScript/JSX files to TypeScript across Kubernetes, vulnerability management and reusable utilities, merging the changes after peer review.",
-          "Modernized approximately 70 Kubernetes v2 files covering container inspection, RBAC, graphs and image details, validating behavior with type checking, lint and smoke tests.",
-          "Fixed event-rule cloning and alert configuration workflows while preserving existing create/edit behavior and feature-flag-controlled auto-remediation.",
-          "Modernizing query execution and results interfaces across real-time and non-real-time flows through incremental migrations, regression testing and code reviews.",
+          "Develop and maintain enterprise security interfaces using React, TypeScript, JavaScript and REST APIs to help security teams investigate threats, visualize vulnerabilities and manage cloud risks.",
+          "Modernized 100+ frontend modules from JavaScript to TypeScript across Kubernetes security workflows, improving type safety, maintainability and reliability.",
+          "Enhance complex data-intensive interfaces for security graph visualization, dashboards, query builders, real-time results and vulnerability management.",
+          "Diagnose and resolve defects in event rule configuration, alerting and other security workflows while preserving backward compatibility through regression testing and code reviews.",
         ],
       },
     ],
-    stack: ["React", "TypeScript", "JavaScript", "Kubernetes", "Git", "ESLint", "Jira"],
+    stack: ["React", "TypeScript", "JavaScript", "REST APIs", "Vite", "Git", "Kubernetes", "Vitest"],
   },
   {
     company: "Threadwire",
@@ -439,7 +441,7 @@ export const skills: { group: string; items: string[] }[] = [
   },
   {
     group: "Frontend",
-    items: ["React", "Next.js", "TypeScript", "Redux", "Tailwind CSS", "D3.js", "Recharts"],
+    items: ["React", "Next.js", "TypeScript", "Redux", "Vite", "Tailwind CSS", "D3.js", "Recharts"],
   },
   {
     group: "Cloud & tooling",
@@ -451,7 +453,7 @@ export const skills: { group: string; items: string[] }[] = [
   },
   {
     group: "Foundations",
-    items: ["Data structures & algorithms", "System design", "Distributed systems", "Microservices", "OOP & design patterns", "Regression testing", "Code review", "Agile"],
+    items: ["Data structures & algorithms", "System design", "Distributed systems", "Microservices", "OOP & design patterns", "Regression testing", "Vitest", "Code review", "Agile"],
   },
 ];
 

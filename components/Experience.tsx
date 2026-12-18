@@ -55,6 +55,7 @@ export function Timeline({ jobs }: { jobs: Job[] }) {
                       <p className="font-medium text-fg/90">{role.title}</p>
                       <p className="shrink-0 font-mono text-xs text-muted">{role.period}</p>
                     </div>
+                    {job.description ? <p className="mt-2 text-sm leading-relaxed text-muted">{job.description}</p> : null}
                     {role.bullets.length ? <Bullets bullets={role.bullets} /> : null}
                   </div>
                 ))}
