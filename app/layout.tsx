@@ -22,6 +22,7 @@ export const metadata: Metadata = {
   keywords: [
     profile.name,
     "Software Engineer",
+    profile.employer,
     "Full-Stack Developer",
     "AI Engineer",
     "RAG",
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
     "Next.js",
     "Node.js",
     "Python",
-    "Boston",
+    "Bengaluru",
     "Northeastern University",
   ],
   alternates: { canonical: "/" },
@@ -50,8 +51,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fbfbfa" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0b" },
+    { media: "(prefers-color-scheme: light)", color: "#f7f8f5" },
+    { media: "(prefers-color-scheme: dark)", color: "#101613" },
   ],
 };
 
@@ -62,8 +63,9 @@ const personJsonLd = {
   url: site.url,
   image: `${site.url}/me-square.jpg`,
   jobTitle: profile.role,
+  worksFor: { "@type": "Organization", name: profile.employer },
   email: `mailto:${profile.email}`,
-  address: { "@type": "PostalAddress", addressLocality: "Boston", addressRegion: "MA", addressCountry: "US" },
+  address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressRegion: "Karnataka", addressCountry: "IN" },
   alumniOf: education.map((e) => ({ "@type": "CollegeOrUniversity", name: e.school })),
   sameAs: [profile.links.github, profile.links.linkedin],
   knowsAbout: ["Software Engineering", "Retrieval-Augmented Generation", "Large Language Models", "Full-Stack Development", "Distributed Systems"],

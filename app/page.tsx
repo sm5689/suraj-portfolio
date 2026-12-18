@@ -30,7 +30,9 @@ export default async function Home() {
   const repoIndex = await getRepoIndex(profile.github);
   const resolve = (repo?: string, live?: string) => resolveRepo(repoIndex, profile.github, repo, live);
 
-  const studies = caseStudies.map((study) => ({ study, links: resolve(study.repo, study.live) }));
+  const studies = [...caseStudies]
+    .sort((a, b) => Number(b.kind === "Professional work") - Number(a.kind === "Professional work"))
+    .map((study) => ({ study, links: resolve(study.repo, study.live) }));
   const allProjects = projects.map((project) => ({ project, links: resolve(project.repo, project.live) }));
   const featuredProjects = allProjects.slice(0, FEATURED_PROJECT_COUNT);
   const moreProjects = allProjects.slice(FEATURED_PROJECT_COUNT);
@@ -47,11 +49,11 @@ export default async function Home() {
 
       <main id="main">
         {/* ============================== HERO ============================== */}
-        <section id="top" aria-label="Introduction" className="relative isolate overflow-hidden">
+        <section id="top" aria-label="Introduction" className="hero relative isolate overflow-hidden">
           <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0 -z-10" />
-          <Container className="pt-10 pb-20 sm:pt-20 sm:pb-28">
-            <div className="grid items-center gap-8 md:grid-cols-[1fr_auto] md:gap-16">
-              <div className="relative size-24 overflow-hidden rounded-full border border-line-strong bg-card shadow-sm md:order-last md:aspect-[4/5] md:h-auto md:w-72 md:rounded-[2rem] lg:w-80">
+          <Container className="pt-8 pb-12 sm:pt-16 sm:pb-16">
+            <div className="grid items-center gap-6 md:grid-cols-[1fr_auto] md:gap-14">
+              <div className="hero-portrait relative size-24 overflow-hidden rounded-2xl border border-line-strong bg-card md:order-last md:aspect-[4/5] md:h-auto md:w-72 lg:w-80">
                 <Image
                   src={profile.photo}
                   alt={`Portrait of ${profile.name}`}
@@ -76,21 +78,21 @@ export default async function Home() {
 
                 <h1
                   style={stagger(1)}
-                  className="rise mt-6 max-w-3xl text-[2.5rem] leading-[1.05] font-semibold tracking-tight text-balance sm:text-6xl lg:text-7xl"
+                  className="rise mt-5 max-w-3xl text-[2.65rem] leading-[1.04] font-semibold tracking-[-0.055em] text-balance sm:text-6xl lg:text-7xl"
                 >
-                  {profile.headline} <span className="text-muted">{profile.headlineTrail}</span>
+                  {profile.headline} <span className="text-accent">{profile.headlineTrail}</span>
                 </h1>
 
-                <p style={stagger(2)} className="rise mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-muted">
+                <p style={stagger(2)} className="rise mt-5 max-w-2xl text-base leading-relaxed text-pretty text-muted sm:text-lg">
                   {profile.intro}
                 </p>
 
                 <div style={stagger(3)} className="rise mt-8 flex flex-wrap items-center gap-3">
-                  <Button href="#work" icon={<ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />}>
-                    See selected work
+                  <Button href="#experience" icon={<ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />}>
+                    View experience
                   </Button>
                   <Button href={profile.links.resume} variant="ghost" icon={<FileText className="size-4" />}>
-                    Résumé
+                    Earlier résumé
                   </Button>
                   <div className="flex gap-2">
                     <IconLink href={profile.links.github} label="GitHub">
@@ -109,25 +111,44 @@ export default async function Home() {
 
             <dl
               style={stagger(4)}
-              className="rise mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:mt-20 lg:grid-cols-4"
+              className="rise mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:mt-14 lg:grid-cols-4"
             >
               {stats.map((s) => (
                 <div key={s.label} className="flex flex-col-reverse justify-end gap-1 bg-card p-5 sm:p-6">
                   <dt className="text-sm leading-snug text-muted">{s.label}</dt>
-                  <dd className="text-3xl font-semibold tracking-tight sm:text-4xl">{s.value}</dd>
+                  <dd className="text-3xl font-semibold tracking-tight text-accent sm:text-4xl">{s.value}</dd>
                 </div>
               ))}
             </dl>
           </Container>
         </section>
 
+        {/* =========================== EXPERIENCE =========================== */}
+        <Section
+          id="experience"
+          index="01"
+          eyebrow="Experience"
+          title="Professional experience."
+          description="My career across software engineering, production SaaS and graduate-level teaching."
+        >
+          <Timeline jobs={experience} />
+          <EarlierExperience jobs={earlierExperience} />
+
+          <Reveal>
+            <h3 className="mt-16 font-mono text-xs tracking-wide text-muted uppercase">Education</h3>
+          </Reveal>
+          <div className="mt-4">
+            <Education schools={education} />
+          </div>
+        </Section>
+
         {/* ========================== SELECTED WORK ========================= */}
         <Section
           id="work"
-          index="01"
+          index="02"
           eyebrow="Selected work"
           title="Systems I've designed, built and shipped."
-          description="Two production products I built at Threadwire and two recent personal projects, each with results you can measure."
+          description="Production systems from Threadwire and independent engineering projects, with architecture and measurable results."
         >
           <div className="space-y-6">
             {studies.map(({ study, links }, i) => (
@@ -139,10 +160,10 @@ export default async function Home() {
         {/* ============================ PROJECTS ============================ */}
         <Section
           id="projects"
-          index="02"
+          index="03"
           eyebrow="Projects"
           title="More things I've built."
-          description="RAG experiments, full-stack apps and systems coursework. Links and stars come live from GitHub."
+          description="Applied AI, full-stack applications and systems engineering projects."
         >
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {featuredProjects.map(({ project, links }) => (
@@ -176,25 +197,6 @@ export default async function Home() {
           </Reveal>
         </Section>
 
-        {/* =========================== EXPERIENCE =========================== */}
-        <Section
-          id="experience"
-          index="03"
-          eyebrow="Experience"
-          title="Where I've worked."
-          description="Production SaaS engineering, plus teaching full-stack web development at Northeastern."
-        >
-          <Timeline jobs={experience} />
-          <EarlierExperience jobs={earlierExperience} />
-
-          <Reveal>
-            <h3 className="mt-16 font-mono text-xs tracking-wide text-muted uppercase">Education</h3>
-          </Reveal>
-          <div className="mt-4">
-            <Education schools={education} />
-          </div>
-        </Section>
-
         {/* ============================= SKILLS ============================= */}
         <Section id="skills" index="04" eyebrow="Toolbox" title="What I work with.">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -219,7 +221,7 @@ export default async function Home() {
           index="05"
           eyebrow="Contact"
           title="Let's build something together."
-          description="I'm open to full-time software engineering roles. Email is the fastest way to reach me."
+          description="Interested in engineering, applied AI, or exchanging ideas? Get in touch."
         >
           <Reveal className="flex flex-col items-start gap-6">
             <CopyEmail email={profile.email} />
@@ -231,7 +233,7 @@ export default async function Home() {
                 GitHub
               </Button>
               <Button href={profile.links.resume} variant="ghost" icon={<FileText className="size-4" />}>
-                Résumé
+                Earlier résumé
               </Button>
             </div>
           </Reveal>

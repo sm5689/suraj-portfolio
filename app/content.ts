@@ -10,16 +10,17 @@ export const profile = {
   name: "Suraj Mishra",
   firstName: "Suraj",
   role: "Software Engineer",
-  location: "Boston, MA",
+  location: "Bengaluru, India",
+  employer: "Uptycs",
   email: "surajmishragemini@gmail.com",
   photo: "/me.jpg",
-  availability: "Open to full-time SWE roles",
-  headline: "Software engineer building AI products",
-  headlineTrail: "and the systems beneath them.",
+  availability: "Software Engineer at Uptycs",
+  headline: "Building reliable software",
+  headlineTrail: "from data to product.",
   intro:
-    "I'm Suraj, a full-stack engineer who most recently shipped RAG and GenAI features across two production SaaS products at Threadwire. I hold an MS in Computer Science from Northeastern and care about measurable performance, honest evaluation, and code that holds up in production.",
+    "I'm Suraj Mishra, a software engineer at Uptycs in Bengaluru. My background spans production SaaS, full-stack systems, real-time data, and applied AI. I hold an M.S. in Computer Science from Northeastern University.",
   description:
-    "Suraj Mishra is a full-stack software engineer in Boston building AI-powered products: RAG systems, LLM pipelines, and real-time data platforms with React, Next.js, Node.js, Python, and PostgreSQL.",
+    "Suraj Mishra is a software engineer at Uptycs in Bengaluru, India, with experience in production SaaS, full-stack development, real-time data systems and applied AI.",
   github: "sm5689",
   links: {
     github: "https://github.com/sm5689",
@@ -31,7 +32,7 @@ export const profile = {
 export type Stat = { value: string; label: string };
 
 export const stats: Stat[] = [
-  { value: "80%", label: "faster GenAI slide generation at Threadwire" },
+  { value: "80%", label: "less GenAI slide generation time at Threadwire" },
   { value: "200", label: "automated tests behind NarrativeRadar" },
   { value: "3.85", label: "GPA, M.S. Computer Science at Northeastern" },
   { value: "30%", label: "lower API latency at IpserLab" },
@@ -121,7 +122,7 @@ export const caseStudies: CaseStudy[] = [
       "Persisted decks in MongoDB with Google OAuth and JWT sessions.",
     ],
     metrics: [
-      { value: "80%", label: "faster (4+ min → 50 s)" },
+      { value: "80%", label: "less generation time (4+ min → 50 s)" },
       { value: "10+", label: "AI-generated slide types" },
     ],
     stack: ["Next.js", "TypeScript", "OpenAI GPT-4", "Puppeteer", "Recharts", "MongoDB", "AWS"],
@@ -267,6 +268,11 @@ export type Job = {
 const neuSeal = "https://upload.wikimedia.org/wikipedia/commons/b/bb/NU_RGB_seal_R.png";
 
 export const experience: Job[] = [
+  {
+    company: profile.employer,
+    location: profile.location,
+    roles: [{ title: profile.role, period: "Nov 2026 – Present", bullets: [] }],
+  },
   {
     company: "Threadwire",
     location: "Boston, MA",
@@ -438,9 +444,9 @@ export const skills: { group: string; items: string[] }[] = [
 ];
 
 export const navItems = [
+  { id: "experience", label: "Experience" },
   { id: "work", label: "Work" },
   { id: "projects", label: "Projects" },
-  { id: "experience", label: "Experience" },
   { id: "skills", label: "Skills" },
   { id: "contact", label: "Contact" },
 ] as const;

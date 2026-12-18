@@ -48,7 +48,7 @@ export function Nav() {
   useEffect(() => {
     if (!menuOpen) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
-    const onResize = () => window.innerWidth >= 768 && setMenuOpen(false);
+    const onResize = () => window.innerWidth >= 1024 && setMenuOpen(false);
     window.addEventListener("keydown", onKey);
     window.addEventListener("resize", onResize);
     return () => {
@@ -65,17 +65,17 @@ export function Nav() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 border-b transition-colors duration-300",
+        "sticky top-0 z-40 border-b bg-bg/95 backdrop-blur-xl transition-colors duration-300",
         scrolled || menuOpen ? "border-line bg-bg/80 backdrop-blur-xl backdrop-saturate-150" : "border-transparent"
       )}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
         <a href="#top" className="flex items-center gap-2.5 text-sm font-semibold tracking-tight" aria-label={`${profile.name}, back to top`}>
-          <span className="inline-flex size-7 items-center justify-center rounded-lg bg-fg font-mono text-[11px] font-bold text-bg">SM</span>
+          <span className="inline-flex size-7 items-center justify-center rounded-lg bg-accent font-mono text-[11px] font-bold text-bg">SM</span>
           <span className="whitespace-nowrap">{profile.name}</span>
         </a>
 
-        <nav aria-label="Primary" className="hidden md:block">
+        <nav aria-label="Primary" className="hidden lg:block">
           <ul className="flex items-center gap-1 text-sm">
             {navItems.map((item) => (
               <li key={item.id}>
@@ -120,7 +120,7 @@ export function Nav() {
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
-            className="inline-flex size-9 items-center justify-center rounded-full text-muted transition-colors hover:bg-card-hover hover:text-fg md:hidden"
+            className="inline-flex size-9 items-center justify-center rounded-full text-muted transition-colors hover:bg-card-hover hover:text-fg lg:hidden"
           >
             {menuOpen ? <Close className="size-5" /> : <Menu className="size-5" />}
           </button>
@@ -131,9 +131,9 @@ export function Nav() {
         id="mobile-menu"
         aria-label="Mobile"
         hidden={!menuOpen}
-        className="border-t border-line md:hidden"
+        className="border-t border-line lg:hidden"
       >
-        <ul className="mx-auto max-w-6xl px-5 py-3">
+        <ul className="mx-auto max-w-7xl px-5 py-3">
           {navItems.map((item) => (
             <li key={item.id}>
               <a

@@ -4,8 +4,8 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg: #fbfbfa;
-  --fg: #0d0d0f;
+  --bg: #f7f8f5;
+  --fg: #18241f;
   --muted: #5b5b63;
   --subtle: #8b8b94;
   --line: #e6e6e3;
@@ -19,14 +19,14 @@
 }
 
 .dark {
-  --bg: #0a0a0b;
+  --bg: #101613;
   --fg: #ededef;
-  --muted: #a1a1aa;
-  --subtle: #71717a;
-  --line: #222225;
-  --line-strong: #2e2e33;
-  --card: #111113;
-  --card-hover: #17171a;
+  --muted: #abb9b0;
+  --subtle: #84948a;
+  --line: #2a3830;
+  --line-strong: #3c4c42;
+  --card: #17201b;
+  --card-hover: #202c25;
   --accent: #34d399;
   --accent-soft: #052e22;
   --live: #34d399;
@@ -150,4 +150,12 @@ details:not([open]) > summary .when-open {
     animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
     animation-delay: var(--reveal-delay, 0ms);
   }
+}
+
+.hero {
+  background: radial-gradient(ellipse at 85% 12%, color-mix(in oklab, var(--accent) 12%, transparent), transparent 55%);
+}
+
+.hero-portrait {
+  box-shadow: 0 0 0 6px var(--bg), 0 0 0 7px var(--line-strong), 0 20px 55px -35px var(--accent);
 }

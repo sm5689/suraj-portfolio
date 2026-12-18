@@ -5,7 +5,7 @@ export function cn(...classes: (string | false | null | undefined)[]) {
 }
 
 export function Container({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn("mx-auto w-full max-w-6xl px-5 sm:px-8", className)}>{children}</div>;
+  return <div className={cn("mx-auto w-full max-w-7xl px-5 sm:px-8", className)}>{children}</div>;
 }
 
 /** Fades content in once as it scrolls into view (see RevealObserver). */
@@ -30,9 +30,9 @@ export function Section({
 }) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="border-t border-line">
-      <Container className="py-20 sm:py-28">
+      <Container className="py-14 sm:py-20">
         <Reveal>
-          <p className="font-mono text-xs tracking-wide text-muted uppercase">
+          <p className="font-mono text-xs font-semibold tracking-widest text-accent uppercase">
             <span className="text-accent">{index}</span>
             <span className="mx-2 text-subtle">/</span>
             {eyebrow}
@@ -42,7 +42,7 @@ export function Section({
           </h2>
           {description ? <p className="mt-3 max-w-2xl text-pretty text-muted">{description}</p> : null}
         </Reveal>
-        <div className="mt-12">{children}</div>
+        <div className="mt-8 sm:mt-10">{children}</div>
       </Container>
     </section>
   );
@@ -76,7 +76,7 @@ export function Button({ variant = "solid", icon, className, children, href = "#
       className={cn(
         "group inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-medium transition-[background-color,border-color,transform] duration-200 active:scale-[0.98]",
         variant === "solid"
-          ? "bg-fg text-bg hover:bg-fg/85"
+          ? "bg-accent text-bg hover:bg-accent/85"
           : "border border-line-strong bg-card text-fg hover:border-fg/30 hover:bg-card-hover",
         className
       )}

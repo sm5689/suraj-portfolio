@@ -12,12 +12,12 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-      aria-label="Toggle dark mode"
-      title="Toggle dark mode"
+      aria-label="Toggle color theme"
+      title="Toggle color theme"
       className="inline-flex size-9 items-center justify-center rounded-full text-muted transition-colors hover:bg-card-hover hover:text-fg"
     >
-      <Sun className="size-[18px] dark:hidden" />
-      <Moon className="hidden size-[18px] dark:block" />
+      <Moon className="size-[18px] dark:hidden" />
+      <Sun className="hidden size-[18px] dark:block" />
     </button>
   );
 }

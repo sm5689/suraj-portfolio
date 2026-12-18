@@ -39,7 +39,7 @@ export function Timeline({ jobs }: { jobs: Job[] }) {
   return (
     <ol className="space-y-4">
       {jobs.map((job) => (
-        <li key={job.company} className="reveal rounded-2xl border border-line bg-card p-6 sm:p-8">
+        <li key={job.company} className={cn("reveal rounded-2xl border bg-card p-6 sm:p-8", job.roles.some((role) => role.period.endsWith("Present")) ? "border-accent/50 bg-accent-soft/40" : "border-line")}>
           <div className="flex gap-4 sm:gap-5">
             <Logo src={job.logo} name={job.company} className="size-11 sm:size-12" />
             <div className="min-w-0 flex-1">
@@ -55,7 +55,7 @@ export function Timeline({ jobs }: { jobs: Job[] }) {
                       <p className="font-medium text-fg/90">{role.title}</p>
                       <p className="shrink-0 font-mono text-xs text-muted">{role.period}</p>
                     </div>
-                    <Bullets bullets={role.bullets} />
+                    {role.bullets.length ? <Bullets bullets={role.bullets} /> : null}
                   </div>
                 ))}
               </div>

@@ -46,18 +46,18 @@ export default async function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
-          background: "#0a0a0b",
+          background: "#101613",
           backgroundImage:
-            "linear-gradient(to right, #1a1a1d 1px, transparent 1px), linear-gradient(to bottom, #1a1a1d 1px, transparent 1px)",
+            "linear-gradient(to right, #24312a 1px, transparent 1px), linear-gradient(to bottom, #24312a 1px, transparent 1px)",
           backgroundSize: "56px 56px",
           color: "#ededef",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 28 }}>
-          <img src={photo} width={112} height={112} alt="" style={{ borderRadius: 999, border: "2px solid #2e2e33" }} />
+          <img src={photo} width={112} height={112} alt="" style={{ borderRadius: 999, border: "2px solid #3c4c42" }} />
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontSize: 44, fontWeight: 600, letterSpacing: -1 }}>{profile.name}</div>
-            <div style={{ display: "flex", alignItems: "center", gap: 12, fontSize: 26, color: "#a1a1aa", marginTop: 6 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 12, fontSize: 26, color: "#abb9b0", marginTop: 6 }}>
               <div style={{ width: 12, height: 12, borderRadius: 999, background: "#34d399" }} />
               {profile.availability} · {profile.location}
             </div>
@@ -70,13 +70,13 @@ export default async function OpenGraphImage() {
             ...profile.headline.split(" ").map((word) => ({ word, muted: false })),
             ...profile.headlineTrail.split(" ").map((word) => ({ word, muted: true })),
           ].map(({ word, muted }, i) => (
-            <span key={i} style={{ marginRight: 16, color: muted ? "#71717a" : "#ededef" }}>
+            <span key={i} style={{ marginRight: 16, color: muted ? "#34d399" : "#ededef" }}>
               {word}
             </span>
           ))}
         </div>
 
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 24, color: "#a1a1aa" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 24, color: "#abb9b0" }}>
           <span>{tagline}</span>
           <span style={{ color: "#34d399" }}>{domain}</span>
         </div>
